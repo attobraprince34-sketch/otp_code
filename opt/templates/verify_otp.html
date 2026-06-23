@@ -1,0 +1,66 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Vérification OTP</title>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-100 via-orange-200 to-orange-300">
+
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+
+        <div class="text-center mb-8">
+            <div class="text-5xl mb-4">
+                
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-800">
+                Vérification OTP
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Entrez le code de vérification envoyé à votre adresse e-mail.
+            </p>
+        </div>
+
+        {% if error %}
+        <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg mb-4">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if form.code.errors %}
+        <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg mb-4">
+            {{ form.code.errors }}
+        </div>
+        {% endif %}
+
+        <form action="{% url 'verify_otp' %}" method="post" class="space-y-5">
+
+            {% csrf_token %}
+
+            <div>
+                {{ form.as_p }}
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition duration-300 shadow-md hover:shadow-lg cursor-pointer"
+            >
+                Vérifier le code
+            </button>
+
+        </form>
+
+        <div class="mt-6 text-center text-sm text-gray-500">
+            Le code expire automatiquement après quelques minutes.
+        </div>
+
+    </div>
+
+</body>
+</html>
+```
